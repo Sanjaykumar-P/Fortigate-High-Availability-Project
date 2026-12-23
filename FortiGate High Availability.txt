@@ -745,6 +745,21 @@ ip access-list extended USERS-RESTRICT
 interface Vlan10
  ip access-group USERS-RESTRICT in
 
+ For the FortiGate Firewall:
+
+
+config system link-monitor
+    edit "wan1-monitor"
+        set srcintf "wan1"
+        set gateway-ip <primary-gateway-ip>
+        set server "8.8.8.8" "1.1.1.1"
+        set protocol ping
+        set interval 500
+        set failtime 5
+        set recoverytime 5
+        set update-static-route enable
+    next
+end
 
 
 
